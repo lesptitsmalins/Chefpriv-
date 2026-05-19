@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Privé — Nutrition Premium sur Mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #0C0C0A;
+  --noir-2: #141410;
+  --noir-3: #1C1C18;
+  --noir-4: #252520;
+  --creme: #F2EAD8;
+  --beige: #D9CDB8;
+  --beige-2: #B8A98C;
+  --or: #C4953A;
+  --or-light: #D9B060;
+  --or-pale: rgba(196,149,58,0.15);
+  --sauge: #6B8C52;
+  --sauge-light: #8AAD6E;
+  --sauge-pale: rgba(107,140,82,0.12);
+  --pierre: #6A6A62;
+  --pierre-light: #9A9A90;
+  --blanc-alpha: rgba(242,234,216,0.06);
+  --blanc-alpha-2: rgba(242,234,216,0.1);
+  --blanc-alpha-3: rgba(242,234,216,0.18);
+  --border: rgba(242,234,216,0.08);
+  --border-2: rgba(242,234,216,0.14);
+  --or-border: rgba(196,149,58,0.3);
+  --font-serif: 'Cormorant Garant', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--noir);
+  color: var(--creme);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--or-pale); color: var(--or-light); }
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--noir); }
+::-webkit-scrollbar-thumb { background: var(--or); border-radius: 2px; }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 { font-family: var(--font-serif); line-height: 1.1; font-weight: 400; }
+h1 { font-size: clamp(3rem, 7vw, 6.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
+h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+
+.serif-italic { font-style: italic; }
+.gold { color: var(--or-light); }
+.sauge-text { color: var(--sauge-light); }
+.muted { color: var(--pierre-light); }
+
+/* ── UTILITY ── */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--or);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--or);
+  color: var(--noir);
+}
+.btn-primary:hover {
+  background: var(--or-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(196,149,58,0.3);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--creme);
+  border: 1px solid var(--border-2);
+}
+.btn-secondary:hover {
+  background: var(--blanc-alpha);
+  border-color: var(--blanc-alpha-3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--or-light);
+  border: 1px solid var(--or-border);
+  padding: 0.7rem 1.5rem;
+  font-size: 13px;
+}
+.btn-ghost:hover {
+  background: var(--or-pale);
+}
+
+.glass-card {
+  background: var(--blanc-alpha);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.2rem 0;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(12,12,10,0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--creme);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--or-light); font-style: italic; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--beige);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--creme); }
+
+.nav-cta { margin-left: 0.5rem; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background radial gradient blobs */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+.hero-blob-1 {
+  width: 600px; height: 600px;
+  background: var(--or);
+  top: -100px; right: -100px;
+  animation: blobFloat 12s ease-in-out infinite alternate;
+}
+.hero-blob-2 {
+  width: 500px; height: 500px;
+  background: var(--sauge);
+  bottom: 0; left: -80px;
+  animation: blobFloat 15s ease-in-out infinite alternate-reverse;
+}
+.hero-blob-3 {
+  width: 300px; height: 300px;
+  background: var(--or-light);
+  top: 40%; left: 50%;
+  animation: blobFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes blobFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.1); }
+}
+
+/* Grid lines decoration */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-content h1 {
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.hero-content h1 em {
+  font-style: italic;
+  color: var(--or-light);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--beige-2);
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+
+/* Floating stats cards */
+.hero-float-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.float-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1.2rem;
+  background: var(--blanc-alpha);
+  border: 1px solid var(--border-2);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--creme);
+  animation: floatUp 0.6s ease both;
+}
+.float-card:nth-child(1) { animation-delay: 0.4s; }
+.float-card:nth-child(2) { animation-delay: 0.6s; }
+.float-card:nth-child(3) { animation-delay: 0.8s; }
+.float-card:nth-child(4) { animation-delay: 1s; }
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.float-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.float-icon.or { background: var(--or-pale); }
+.float-icon.sauge { background: var(--sauge-pale); }
+
+/* Right side visual element */
+.hero-visual {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 440px;
+  height: 440px;
+  z-index: 1;
+}
+.hero-plate {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-plate::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(var(--or) 0deg, transparent 60deg, transparent 180deg, var(--sauge) 200deg, transparent 260deg);
+  border-radius: 50%;
+  z-index: -1;
+  animation: rotatePlate 20s linear infinite;
+}
+.hero-plate::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--noir-3);
+  border-radius: 50%;
+}
+.plate-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 120px;
+  animation: plateFloat 4s ease-in-out infinite alternate;
+}
+
+/* Floating metric pills around plate */
+.metric-pill {
+  position: absolute;
+  padding: 0.6rem 1rem;
+  background: rgba(12,12,10,0.9);
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 3;
+}
+.metric-pill strong { display: block; font-size: 18px; font-family: var(--font-serif); color: var(--or-light); }
+.pill-1 { top: 10%; left: -20%; animation: pillFloat 6s ease-in-out infinite alternate; }
+.pill-2 { bottom: 15%; left: -15%; animation: pillFloat 8s ease-in-out infinite alternate-reverse; }
+.pill-3 { top: 20%; right: -10%; animation: pillFloat 7s ease-in-out infinite alternate; }
+
+@keyframes plateFloat {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-15px) rotate(5deg); }
+}
+@keyframes pillFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+@keyframes rotatePlate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .hero-visual { display: none; }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--pierre-light);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--or), transparent);
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+/* ════════════════════════════════════════
+   TRUST BAR
+════════════════════════════════════════ */
+#trust {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 0;
+  background: var(--noir-2);
+}
+.trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.trust-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  min-width: 140px;
+}
+.trust-stat-number {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  color: var(--or-light);
+  line-height: 1;
+}
+.trust-stat-label {
+  font-size: 12px;
+  color: var(--pierre-light);
+  margin-top: 4px;
+}
+.trust-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--border-2);
+}
+@media (max-width: 600px) {
+  .trust-divider { display: none; }
+}
+
+/* ════════════════════════════════════════
+   HOW IT WORKS
+════════════════════════════════════════ */
+#comment {
+  padding: 7rem 0;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.step-card {
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.step-card:hover {
+  border-color: var(--or-border);
+  transform: translateY(-4px);
+}
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--or), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.step-card:hover::before { opacity: 1; }
+
+.step-number {
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: var(--border-2);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+  user-select: none;
+}
+.step-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+.step-card p { color: var(--pierre-light); font-size: 14px; line-height: 1.8; }
+
+/* ════════════════════════════════════════
+   CONFIGURATEUR
+════════════════════════════════════════ */
+#configurateur {
+  padding: 7rem 0;
+  background: var(--noir-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.config-intro {
+  max-width: 600px;
+  margin-bottom: 4rem;
+}
+.config-intro h2 { margin-bottom: 1rem; }
+.config-intro p { color: var(--pierre-light); }
+
+.config-wrapper {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .config-wrapper { grid-template-columns: 1fr; }
+}
+
+/* Steps sidebar */
+.config-sidebar {
+  position: sticky;
+  top: 100px;
+}
+.config-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.config-step-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0.45;
+}
+.config-step-item.active {
+  background: var(--or-pale);
+  opacity: 1;
+}
+.config-step-item.completed { opacity: 0.7; }
+.config-step-item.completed .step-dot { background: var(--sauge); border-color: var(--sauge); }
+
+.step-dot {
+  width: 28px; height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.config-step-item.active .step-dot {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--noir);
+}
+.step-item-label { font-size: 13px; font-weight: 500; }
+.step-item-sub { font-size: 11px; color: var(--pierre-light); margin-top: 1px; }
+
+/* Config form panel */
+.config-panel {
+  padding: 2.5rem;
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+.config-title h3 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.config-title p { color: var(--pierre-light); font-size: 14px; }
+
+.progress-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--or), var(--or-light));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* Form elements */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 600px) {
+  .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; }
+}
+.form-full { grid-column: 1 / -1; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--beige-2);
+}
+.form-input {
+  padding: 0.85rem 1.1rem;
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  color: var(--creme);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  transition: border-color 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+}
+.form-input:focus { border-color: var(--or-border); }
+.form-input::placeholder { color: var(--pierre); }
+.form-select {
+  padding: 0.85rem 1.1rem;
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  color: var(--creme);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A9A90' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 2.5rem;
+}
+.form-select:focus { border-color: var(--or-border); }
+.form-select option { background: var(--noir-3); }
+
+/* Choice buttons */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.choice-btn {
+  padding: 1.2rem;
+  background: var(--noir-3);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  color: var(--creme);
+  font-family: var(--font-sans);
+}
+.choice-btn:hover { border-color: var(--or-border); background: var(--or-pale); }
+.choice-btn.selected { border-color: var(--or); background: var(--or-pale); }
+.choice-btn .choice-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+.choice-btn .choice-label { font-size: 13px; font-weight: 500; color: var(--creme); }
+.choice-btn .choice-sub { font-size: 11px; color: var(--pierre-light); margin-top: 2px; }
+
+/* Multi-select tags */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-btn {
+  padding: 0.5rem 1rem;
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--beige-2);
+  transition: var(--transition);
+}
+.tag-btn:hover { border-color: var(--or-border); color: var(--creme); }
+.tag-btn.selected { background: var(--or-pale); border-color: var(--or); color: var(--or-light); }
+
+/* Nav buttons */
+.config-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.config-step-indicator { font-size: 13px; color: var(--pierre-light); }
+
+/* Results panel */
+.results-wrapper { display: none; }
+.results-wrapper.active { display: block; }
+
+.results-header {
+  text-align: center;
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.results-header h3 { font-size: 2rem; margin-bottom: 0.5rem; }
+.results-header p { color: var(--pierre-light); font-size: 14px; }
+
+.macros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 600px) {
+  .macros-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.macro-card {
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: var(--radius);
+}
+.macro-value {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  color: var(--or-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.macro-unit { font-size: 13px; color: var(--pierre-light); }
+.macro-label { font-size: 12px; color: var(--beige-2); margin-top: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.recommended-meals-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.meal-reco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.meal-reco-card {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.meal-reco-card:hover { transform: translateY(-3px); border-color: var(--or-border); }
+.meal-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+.meal-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.meal-macros { font-size: 12px; color: var(--pierre-light); }
+.meal-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  background: var(--sauge-pale);
+  color: var(--sauge-light);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════
+   REPAS SHOWCASE
+════════════════════════════════════════ */
+#repas {
+  padding: 7rem 0;
+}
+.meals-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+.meals-header h2 { max-width: 500px; }
+.meals-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 0.5rem 1.2rem;
+  background: transparent;
+  border: 1px solid var(--border-2);
+  border-radius: 50px;
+  color: var(--pierre-light);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--or-pale);
+  border-color: var(--or-border);
+  color: var(--or-light);
+}
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.meal-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.meal-card:hover { transform: translateY(-6px); }
+.meal-card:hover .meal-card-img { transform: scale(1.05); }
+
+.meal-card-img-wrapper {
+  height: 200px;
+  background: var(--noir-3);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.meal-card-img {
+  font-size: 80px;
+  transition: transform 0.6s ease;
+  user-select: none;
+}
+.meal-card-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badge-sauge { background: var(--sauge-pale); color: var(--sauge-light); border: 1px solid rgba(107,140,82,0.25); }
+.badge-or { background: var(--or-pale); color: var(--or-light); border: 1px solid var(--or-border); }
+.badge-rouge { background: rgba(185,50,50,0.1); color: #E08080; border: 1px solid rgba(185,50,50,0.2); }
+
+.meal-card-body {
+  padding: 1.5rem;
+  background: var(--blanc-alpha);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.meal-card-title { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; }
+.meal-card-desc { font-size: 13px; color: var(--pierre-light); margin-bottom: 1rem; line-height: 1.6; }
+.meal-card-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 12px;
+  color: var(--beige-2);
+}
+.meal-stat strong { color: var(--creme); font-weight: 500; }
+
+/* ════════════════════════════════════════
+   DASHBOARD PREVIEW
+════════════════════════════════════════ */
+#dashboard {
+  padding: 7rem 0;
+  background: var(--noir-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .dashboard-layout { grid-template-columns: 1fr; }
+}
+.dashboard-text h2 { margin-bottom: 1.2rem; }
+.dashboard-text p { color: var(--pierre-light); line-height: 1.8; margin-bottom: 2rem; }
+.dashboard-features { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.dashboard-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.feature-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+  flex-shrink: 0;
+}
+
+.dashboard-mock {
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.mock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.mock-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+.mock-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--or-pale);
+  border: 1px solid var(--or-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.mock-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+.mock-stat {
+  padding: 1rem;
+  background: var(--noir-4);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.mock-stat-val {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--or-light);
+  display: block;
+}
+.mock-stat-lbl { font-size: 11px; color: var(--pierre-light); }
+
+/* SVG chart */
+.mock-chart {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 1.2rem;
+}
+
+.mock-orders { display: flex; flex-direction: column; gap: 8px; }
+.mock-order {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.7rem;
+  background: var(--noir-4);
+  border-radius: var(--radius);
+}
+.mock-order-icon { font-size: 20px; }
+.mock-order-info { flex: 1; }
+.mock-order-name { font-size: 13px; font-weight: 500; }
+.mock-order-time { font-size: 11px; color: var(--pierre-light); }
+.mock-order-badge {
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badge-delivered { background: var(--sauge-pale); color: var(--sauge-light); }
+.badge-transit { background: var(--or-pale); color: var(--or-light); }
+
+/* Animated chart bars */
+@keyframes barGrow {
+  from { height: 0; }
+  to { height: var(--h); }
+}
+
+/* ════════════════════════════════════════
+   BIEN-ÊTRE
+════════════════════════════════════════ */
+#bienetre {
+  padding: 7rem 0;
+}
+.wellness-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+@media (max-width: 900px) {
+  .wellness-grid { grid-template-columns: 1fr; }
+}
+.wellness-featured {
+  padding: 3rem;
+  background: linear-gradient(135deg, rgba(107,140,82,0.08), rgba(196,149,58,0.05));
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-2);
+  position: relative;
+  overflow: hidden;
+}
+.wellness-featured::before {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--sauge-pale);
+  filter: blur(40px);
+}
+.wellness-emoji { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+.wellness-featured h3 { font-size: 2rem; margin-bottom: 1rem; }
+.wellness-featured p { color: var(--pierre-light); font-size: 14px; line-height: 1.8; margin-bottom: 1.5rem; }
+
+.wellness-tips { display: flex; flex-direction: column; gap: 1rem; }
+.wellness-tip {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 1rem;
+  transition: var(--transition);
+}
+.wellness-tip:hover { border-color: var(--sauge); transform: translateX(4px); }
+.tip-icon { font-size: 1.6rem; flex-shrink: 0; }
+.tip-text h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.tip-text p { font-size: 13px; color: var(--pierre-light); line-height: 1.6; }
+
+/* ════════════════════════════════════════
+   PRICING
+════════════════════════════════════════ */
+#abonnements {
+  padding: 7rem 0;
+  background: var(--noir-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.pricing-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.pricing-header h2 { margin-bottom: 1rem; }
+.pricing-header p { color: var(--pierre-light); }
+
+.pricing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--noir-3);
+  border: 1px solid var(--border-2);
+  border-radius: 50px;
+  padding: 6px;
+  margin-top: 1.5rem;
+}
+.toggle-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: var(--pierre-light);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.toggle-btn.active {
+  background: var(--or);
+  color: var(--noir);
+  font-weight: 500;
+}
+.toggle-badge {
+  font-size: 10px;
+  background: var(--sauge-pale);
+  color: var(--sauge-light);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.pricing-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: var(--transition);
+}
+.pricing-card:hover { transform: translateY(-4px); }
+.pricing-card.featured {
+  border-color: var(--or-border);
+  background: linear-gradient(135deg, rgba(196,149,58,0.06), transparent);
+}
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 16px;
+  background: var(--or);
+  color: var(--noir);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.pricing-tier { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--or); font-weight: 500; margin-bottom: 0.5rem; }
+.pricing-name { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.5rem; }
+.pricing-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 0.3rem; }
+.price-amount { font-family: var(--font-serif); font-size: 3.5rem; color: var(--creme); line-height: 1; }
+.price-suffix { color: var(--pierre-light); font-size: 14px; }
+.price-original { font-size: 13px; color: var(--pierre); text-decoration: line-through; margin-bottom: 1.5rem; }
+.pricing-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+.pricing-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--beige);
+}
+.check-icon {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--sauge-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--sauge-light);
+  flex-shrink: 0;
+}
+.check-icon.gold-check { background: var(--or-pale); color: var(--or-light); }
+
+/* ════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════ */
+#temoignages {
+  padding: 7rem 0;
+}
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.testimonials-header h2 { margin-bottom: 0.5rem; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.testimonial-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: var(--transition);
+}
+.testimonial-card:hover { border-color: var(--or-border); transform: translateY(-3px); }
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-family: var(--font-serif);
+  font-size: 6rem;
+  color: var(--or-pale);
+  line-height: 1;
+  font-weight: 600;
+}
+.testimonial-stars { display: flex; gap: 4px; margin-bottom: 1.2rem; font-size: 14px; color: var(--or-light); }
+.testimonial-text {
+  font-size: 15px;
+  color: var(--beige);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-transform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--sauge-pale);
+  border-radius: 50px;
+  font-size: 12px;
+  color: var(--sauge-light);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--or-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 1px solid var(--or-border);
+}
+.author-name { font-size: 15px; font-weight: 500; }
+.author-title { font-size: 12px; color: var(--pierre-light); }
+
+/* ════════════════════════════════════════
+   PARTENAIRES
+════════════════════════════════════════ */
+#partenaires {
+  padding: 7rem 0;
+  background: var(--noir-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.partners-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .partners-layout { grid-template-columns: 1fr; }
+}
+.partners-text h2 { margin-bottom: 1rem; }
+.partners-text p { color: var(--pierre-light); margin-bottom: 2rem; }
+.partner-benefits { display: flex; flex-direction: column; gap: 1rem; }
+.partner-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 1.2rem;
+  background: var(--blanc-alpha);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.partner-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--or-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.partner-benefit-text h4 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.partner-benefit-text p { font-size: 13px; color: var(--pierre-light); }
+
+.partner-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.partner-type-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: var(--transition);
+}
+.partner-type-card:hover { border-color: var(--or-border); transform: translateY(-3px); }
+.partner-type-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+.partner-type-card h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.partner-type-card p { font-size: 12px; color: var(--pierre-light); }
+
+/* ════════════════════════════════════════
+   CTA SECTION
+════════════════════════════════════════ */
+#cta-final {
+  padding: 8rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#cta-final::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(196,149,58,0.08) 0%, transparent 70%);
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta-inner h2 { max-width: 700px; margin: 0 auto 1rem; }
+.cta-inner p { color: var(--pierre-light); max-width: 500px; margin: 0 auto 2.5rem; font-size: 15px; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 4rem 0 2rem;
+  background: var(--noir);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+.footer-brand p {
+  color: var(--pierre-light);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 0.8rem;
+  max-width: 280px;
+}
+.footer-social { display: flex; gap: 10px; margin-top: 1.5rem; }
+.social-link {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.social-link:hover { border-color: var(--or-border); background: var(--or-pale); }
+
+.footer-col h5 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--beige-2);
+  margin-bottom: 1.2rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a {
+  color: var(--pierre-light);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--creme); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--pierre);
+}
+
+/* ════════════════════════════════════════
+   ANIMATED ENTRANCE
+════════════════════════════════════════ */
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-content .section-label { animation: heroReveal 0.7s ease 0.1s both; }
+.hero-content h1 { animation: heroReveal 0.7s ease 0.25s both; }
+.hero-content .hero-subtitle { animation: heroReveal 0.7s ease 0.4s both; }
+.hero-content .hero-actions { animation: heroReveal 0.7s ease 0.55s both; }
+.hero-content .hero-float-cards { animation: heroReveal 0.7s ease 0.7s both; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">Chef <span>Privé</span></a>
+    <ul class="nav-links">
+      <li><a href="#repas">Nos repas</a></li>
+      <li><a href="#configurateur">Mon plan</a></li>
+      <li><a href="#dashboard">Espace client</a></li>
+      <li><a href="#bienetre">Bien-être</a></li>
+      <li><a href="#abonnements">Abonnements</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+    </ul>
+    <a href="#configurateur" class="btn btn-primary nav-cta" style="font-size:13px; padding:0.7rem 1.5rem;">
+      Créer mon plan →
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <!-- Right visual -->
+  <div class="hero-visual">
+    <div class="hero-plate">
+      <div class="plate-emoji">🥗</div>
+    </div>
+    <div class="metric-pill pill-1">
+      <strong>1 840</strong>
+      <span class="muted" style="font-size:11px;">kcal / jour</span>
+    </div>
+    <div class="metric-pill pill-2">
+      <strong>142g</strong>
+      <span class="muted" style="font-size:11px;">protéines</span>
+    </div>
+    <div class="metric-pill pill-3">
+      <strong>−8 kg</strong>
+      <span class="muted" style="font-size:11px;">en 12 semaines</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="section-label">Nutrition Premium</div>
+      <h1>Des repas <em>adaptés</em> à vos objectifs, sans cuisine ni charge mentale.</h1>
+      <p class="hero-subtitle">Chef Privé agit comme votre chef personnel, nutritionniste et assistant bien-être — livré directement à votre porte, prêt en 2 minutes.</p>
+      <div class="hero-actions">
+        <a href="#configurateur" class="btn btn-primary" style="font-size:15px; padding:1rem 2.2rem;">
+          Créer mon plan →
+        </a>
+        <a href="#repas" class="btn btn-secondary" style="font-size:15px; padding:1rem 2.2rem;">
+          Découvrir les repas
+        </a>
+      </div>
+      <div class="hero-float-cards">
+        <div class="float-card">
+          <div class="float-icon or">⚡</div>
+          Prêt en 2 minutes
+        </div>
+        <div class="float-card">
+          <div class="float-icon sauge">🎯</div>
+          Macros personnalisées
+        </div>
+        <div class="float-card">
+          <div class="float-icon or">🚀</div>
+          Livraison flexible
+        </div>
+        <div class="float-card">
+          <div class="float-icon sauge">✨</div>
+          Adapté à vos objectifs
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-stat">
+        <span class="trust-stat-number">4 800+</span>
+        <span class="trust-stat-label">Clients actifs</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-stat">
+        <span class="trust-stat-number">98%</span>
+        <span class="trust-stat-label">Taux de satisfaction</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-stat">
+        <span class="trust-stat-number">−8 kg</span>
+        <span class="trust-stat-label">Résultat moyen (12 semaines)</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-stat">
+        <span class="trust-stat-number">240+</span>
+        <span class="trust-stat-label">Recettes sur mesure</span>
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-stat">
+        <span class="trust-stat-number">24h</span>
+        <span class="trust-stat-label">Délai de livraison</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="comment">
+  <div class="container">
+    <div class="section-label reveal">Comment ça marche</div>
+    <h2 class="reveal" style="max-width:560px;">Simple comme bonjour.<br><em class="serif-italic gold">Vous n'avez rien à faire.</em></h2>
+    <div class="steps-grid">
+      <div class="step-card glass-card reveal reveal-delay-1">
+        <div class="step-number">01</div>
+        <h3>Créez votre profil</h3>
+        <p>Notre configurateur intelligent calcule vos besoins précis : calories, macros, objectifs. Moins de 3 minutes.</p>
+      </div>
+      <div class="step-card glass-card reveal reveal-delay-2">
+        <div class="step-number">02</div>
+        <h3>Recevez votre plan</h3>
+        <p>Chef Privé sélectionne et prépare vos repas selon vos goûts, allergies et objectifs. Chef étoilé, chaque jour.</p>
+      </div>
+      <div class="step-card glass-card reveal reveal-delay-3">
+        <div class="step-number">03</div>
+        <h3>Mangez. Progressez.</h3>
+        <p>Réchauffez en 2 minutes, dégustez. Suivez vos progrès dans votre dashboard et ajustez à tout moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONFIGURATEUR ── -->
+<section id="configurateur">
+  <div class="container">
+    <div class="config-intro reveal">
+      <div class="section-label">Configurateur intelligent</div>
+      <h2>Votre plan<br><em class="serif-italic gold">100% personnalisé</em></h2>
+      <p class="muted" style="margin-top:0.8rem;">Notre algorithme calcule vos besoins exacts et génère un plan nutritionnel sur mesure en quelques secondes.</p>
+    </div>
+    <div class="config-wrapper reveal">
+      <!-- Sidebar -->
+      <div class="config-sidebar">
+        <ul class="config-steps">
+          <li class="config-step-item active" data-step="1">
+            <div class="step-dot">1</div>
+            <div>
+              <div class="step-item-label">Profil de base</div>
+              <div class="step-item-sub">Âge, morphologie</div>
+            </div>
+          </li>
+          <li class="config-step-item" data-step="2">
+            <div class="step-dot">2</div>
+            <div>
+              <div class="step-item-label">Mode de vie</div>
+              <div class="step-item-sub">Activité, habitudes</div>
+            </div>
+          </li>
+          <li class="config-step-item" data-step="3">
+            <div class="step-dot">3</div>
+            <div>
+              <div class="step-item-label">Vos objectifs</div>
+              <div class="step-item-sub">Poids, santé, perf.</div>
+            </div>
+          </li>
+          <li class="config-step-item" data-step="4">
+            <div class="step-dot">4</div>
+            <div>
+              <div class="step-item-label">Préférences</div>
+              <div class="step-item-sub">Goûts, allergies</div>
+            </div>
+          </li>
+          <li class="config-step-item" data-step="5">
+            <div class="step-dot">5</div>
+            <div>
+              <div class="step-item-label">Votre plan</div>
+              <div class="step-item-sub">Résultats & repas</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Panel -->
+      <div class="config-panel glass-card">
+        <!-- Progress -->
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+        </div>
+
+        <!-- Step 1: Profil de base -->
+        <div id="step1" class="step-content">
+          <div class="config-header">
+            <div class="config-title">
+              <h3>Votre profil</h3>
+              <p>Ces informations permettent de calculer votre métabolisme de base.</p>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:1.5rem;">
+            <div class="form-group">
+              <label class="form-label">Âge</label>
+              <input type="number" class="form-input" id="inputAge" placeholder="30" min="15" max="90">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sexe</label>
+              <select class="form-select" id="inputSexe">
+                <option value="">Sélectionner</option>
+                <option value="femme">Femme</option>
+                <option value="homme">Homme</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Taille (cm)</label>
+              <input type="number" class="form-input" id="inputTaille" placeholder="168" min="140" max="220">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Poids actuel (kg)</label>
+              <input type="number" class="form-input" id="inputPoids" placeholder="65" min="40" max="200">
+            </div>
+          </div>
+
+          <div class="config-nav">
+            <span class="config-step-indicator">Étape 1 sur 5</span>
+            <button class="btn btn-primary" onclick="goToStep(2)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Mode de vie -->
+        <div id="step2" class="step-content" style="display:none;">
+          <div class="config-header">
+            <div class="config-title">
+              <h3>Votre mode de vie</h3>
+              <p>Votre niveau d'activité impacte directement vos besoins énergétiques.</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label">Niveau d'activité général</label>
+            <div class="choice-grid" id="activiteGrid">
+              <button class="choice-btn" data-val="sedentaire" onclick="selectChoice(this,'activite')">
+                <span class="choice-icon">🛋️</span>
+                <span class="choice-label">Sédentaire</span>
+                <span class="choice-sub">Peu ou pas de sport</span>
+              </button>
+              <button class="choice-btn" data-val="leger" onclick="selectChoice(this,'activite')">
+                <span class="choice-icon">🚶</span>
+                <span class="choice-label">Légèrement actif</span>
+                <span class="choice-sub">1-2 fois / semaine</span>
+              </button>
+              <button class="choice-btn" data-val="modere" onclick="selectChoice(this,'activite')">
+                <span class="choice-icon">🏃</span>
+                <span class="choice-label">Modérément actif</span>
+                <span class="choice-sub">3-4 fois / semaine</span>
+              </button>
+              <button class="choice-btn" data-val="actif" onclick="selectChoice(this,'activite')">
+                <span class="choice-icon">💪</span>
+                <span class="choice-label">Très actif</span>
+                <span class="choice-sub">5-6 fois / semaine</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label">Nombre de séances de sport / semaine</label>
+            <select class="form-select" id="inputSeances">
+              <option value="0">Aucune</option>
+              <option value="1">1 séance</option>
+              <option value="2">2 séances</option>
+              <option value="3">3 séances</option>
+              <option value="4">4 séances</option>
+              <option value="5">5 séances ou plus</option>
+            </select>
+          </div>
+
+          <div class="config-nav">
+            <button class="btn btn-secondary" onclick="goToStep(1)">← Retour</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Objectifs -->
+        <div id="step3" class="step-content" style="display:none;">
+          <div class="config-header">
+            <div class="config-title">
+              <h3>Vos objectifs</h3>
+              <p>Choisissez l'objectif principal qui guidera votre programme alimentaire.</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label">Objectif principal</label>
+            <div class="choice-grid" id="objectifGrid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));">
+              <button class="choice-btn" data-val="perte_poids" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">🔥</span>
+                <span class="choice-label">Perte de poids</span>
+                <span class="choice-sub">Déficit contrôlé</span>
+              </button>
+              <button class="choice-btn" data-val="prise_muscle" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">🏋️</span>
+                <span class="choice-label">Prise de muscle</span>
+                <span class="choice-sub">Surplus protéiné</span>
+              </button>
+              <button class="choice-btn" data-val="maintien" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">⚖️</span>
+                <span class="choice-label">Maintien</span>
+                <span class="choice-sub">Stabiliser mon poids</span>
+              </button>
+              <button class="choice-btn" data-val="performance" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">⚡</span>
+                <span class="choice-label">Performance</span>
+                <span class="choice-sub">Énergie & récupération</span>
+              </button>
+              <button class="choice-btn" data-val="equilibre" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">🌿</span>
+                <span class="choice-label">Alimentation saine</span>
+                <span class="choice-sub">Équilibre global</span>
+              </button>
+              <button class="choice-btn" data-val="longevite" onclick="selectChoice(this,'objectif')">
+                <span class="choice-icon">🧬</span>
+                <span class="choice-label">Longévité</span>
+                <span class="choice-sub">Anti-inflammatoire</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="config-nav">
+            <button class="btn btn-secondary" onclick="goToStep(2)">← Retour</button>
+            <button class="btn btn-primary" onclick="goToStep(4)">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Préférences -->
+        <div id="step4" class="step-content" style="display:none;">
+          <div class="config-header">
+            <div class="config-title">
+              <h3>Vos préférences</h3>
+              <p>Pour des repas qui vous correspondent vraiment.</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label">Allergies & restrictions alimentaires</label>
+            <div class="tag-grid" id="allergiesGrid">
+              <button class="tag-btn" data-val="gluten" onclick="toggleTag(this,'allergies')">Sans gluten</button>
+              <button class="tag-btn" data-val="lactose" onclick="toggleTag(this,'allergies')">Sans lactose</button>
+              <button class="tag-btn" data-val="arachides" onclick="toggleTag(this,'allergies')">Sans arachides</button>
+              <button class="tag-btn" data-val="fruits_mer" onclick="toggleTag(this,'allergies')">Sans fruits de mer</button>
+              <button class="tag-btn" data-val="oeufs" onclick="toggleTag(this,'allergies')">Sans œufs</button>
+              <button class="tag-btn" data-val="soja" onclick="toggleTag(this,'allergies')">Sans soja</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label">Préférences alimentaires</label>
+            <div class="tag-grid" id="prefsGrid">
+              <button class="tag-btn" data-val="vegetarien" onclick="toggleTag(this,'prefs')">Végétarien</button>
+              <button class="tag-btn" data-val="vegan" onclick="toggleTag(this,'prefs')">Vegan</button>
+              <button class="tag-btn" data-val="flexitarien" onclick="toggleTag(this,'prefs')">Flexitarien</button>
+              <button class="tag-btn" data-val="mediterraneen" onclick="toggleTag(this,'prefs')">Méditerranéen</button>
+              <button class="tag-btn" data-val="asiatique" onclick="toggleTag(this,'prefs')">Saveurs asiatiques</button>
+              <button class="tag-btn" data-val="francais" onclick="toggleTag(this,'prefs')">Cuisine française</button>
+              <button class="tag-btn" data-val="low_carb" onclick="toggleTag(this,'prefs')">Low carb</button>
+              <button class="tag-btn" data-val="high_protein" onclick="toggleTag(this,'prefs')">High protein</button>
+            </div>
+          </div>
+
+          <div class="config-nav">
+            <button class="btn btn-secondary" onclick="goToStep(3)">← Retour</button>
+            <button class="btn btn-primary" onclick="calculateAndShow()">Générer mon plan ✨</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Résultats -->
+        <div id="step5" class="step-content" style="display:none;">
+          <div class="results-header">
+            <div class="section-label" style="justify-content:center; margin-bottom:0.8rem;">Votre plan personnalisé</div>
+            <h3 id="resultsTitle">Votre programme sur mesure</h3>
+            <p id="resultsSubtitle" class="muted">Calculé en fonction de votre profil unique</p>
+          </div>
+
+          <div class="macros-grid">
+            <div class="macro-card glass-card">
+              <div class="macro-value" id="macroCalories">—</div>
+              <div class="macro-unit">kcal</div>
+              <div class="macro-label">Calories / jour</div>
+            </div>
+            <div class="macro-card glass-card">
+              <div class="macro-value" id="macroProtein">—</div>
+              <div class="macro-unit">g</div>
+              <div class="macro-label">Protéines</div>
+            </div>
+            <div class="macro-card glass-card">
+              <div class="macro-value" id="macroCarbs">—</div>
+              <div class="macro-unit">g</div>
+              <div class="macro-label">Glucides</div>
+            </div>
+            <div class="macro-card glass-card">
+              <div class="macro-value" id="macroFat">—</div>
+              <div class="macro-unit">g</div>
+              <div class="macro-label">Lipides</div>
+            </div>
+          </div>
+
+          <div class="recommended-meals-title">Repas recommandés pour vous</div>
+          <div class="meal-reco-grid" id="recoMealsGrid"></div>
+
+          <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="#abonnements" class="btn btn-primary">Démarrer mon plan →</a>
+            <button class="btn btn-secondary" onclick="goToStep(1)">Modifier mon profil</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REPAS SHOWCASE ── -->
+<section id="repas">
+  <div class="container">
+    <div class="meals-header">
+      <div>
+        <div class="section-label reveal">Nos repas</div>
+        <h2 class="reveal">Gastronomie <em class="serif-italic gold">et nutrition,</em><br>enfin réunis.</h2>
+      </div>
+      <div class="meals-filter reveal">
+        <button class="filter-btn active" onclick="filterMeals('all',this)">Tout</button>
+        <button class="filter-btn" onclick="filterMeals('perte',this)">Perte de poids</button>
+        <button class="filter-btn" onclick="filterMeals('muscle',this)">Muscle</button>
+        <button class="filter-btn" onclick="filterMeals('vegan',this)">Vegan</button>
+        <button class="filter-btn" onclick="filterMeals('perf',this)">Performance</button>
+      </div>
+    </div>
+    <div class="meals-grid" id="mealsGrid">
+      <!-- filled by JS -->
+    </div>
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="#configurateur" class="btn btn-ghost">Voir tous les repas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── DASHBOARD PREVIEW ── -->
+<section id="dashboard">
+  <div class="container">
+    <div class="dashboard-layout">
+      <div class="dashboard-text reveal">
+        <div class="section-label">Espace client</div>
+        <h2>Votre <em class="serif-italic gold">dashboard</em> nutrition</h2>
+        <p>Suivez vos progrès, gérez vos commandes et ajustez votre plan en temps réel. Une expérience pensée pour vous accompagner au quotidien.</p>
+        <ul class="dashboard-features">
+          <li class="dashboard-feature"><div class="feature-dot"></div> Suivi du poids & évolution physique</li>
+          <li class="dashboard-feature"><div class="feature-dot"></div> Historique & réachat rapide</li>
+          <li class="dashboard-feature"><div class="feature-dot"></div> Gestion abonnement en 1 clic</li>
+          <li class="dashboard-feature"><div class="feature-dot"></div> Suivi des livraisons en temps réel</li>
+          <li class="dashboard-feature"><div class="feature-dot"></div> Recommandations intelligentes</li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <a href="#abonnements" class="btn btn-primary">Accéder à mon espace →</a>
+        </div>
+      </div>
+
+      <div class="dashboard-mock reveal reveal-delay-2">
+        <div class="mock-header">
+          <span class="mock-title">Bonjour, Sophie 👋</span>
+          <div class="mock-avatar">S</div>
+        </div>
+
+        <div class="mock-stats-row">
+          <div class="mock-stat">
+            <span class="mock-stat-val">−4.2<span style="font-size:1rem;">kg</span></span>
+            <span class="mock-stat-lbl">Ce mois-ci</span>
+          </div>
+          <div class="mock-stat">
+            <span class="mock-stat-val">89<span style="font-size:1rem;">%</span></span>
+            <span class="mock-stat-lbl">Objectif macros</span>
+          </div>
+          <div class="mock-stat">
+            <span class="mock-stat-val">24</span>
+            <span class="mock-stat-lbl">Repas livrés</span>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <svg class="mock-chart" viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C4953A" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#C4953A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="0" y1="40" x2="500" y2="40" stroke="rgba(242,234,216,0.06)" stroke-width="1"/>
+          <line x1="0" y1="80" x2="500" y2="80" stroke="rgba(242,234,216,0.06)" stroke-width="1"/>
+          <line x1="0" y1="120" x2="500" y2="120" stroke="rgba(242,234,216,0.06)" stroke-width="1"/>
+          <!-- Area fill -->
+          <path d="M0,100 C60,95 90,70 140,65 C190,60 220,80 270,55 C320,30 380,45 430,30 C460,22 480,20 500,18 L500,140 L0,140 Z" fill="url(#chartGrad)"/>
+          <!-- Line -->
+          <path d="M0,100 C60,95 90,70 140,65 C190,60 220,80 270,55 C320,30 380,45 430,30 C460,22 480,20 500,18" fill="none" stroke="#C4953A" stroke-width="2" stroke-linecap="round"/>
+          <!-- Points -->
+          <circle cx="140" cy="65" r="4" fill="#C4953A"/>
+          <circle cx="270" cy="55" r="4" fill="#C4953A"/>
+          <circle cx="430" cy="30" r="4" fill="#C4953A"/>
+          <circle cx="500" cy="18" r="5" fill="#C4953A" stroke="var(--noir-3)" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="10" y="135" fill="rgba(242,234,216,0.35)" font-size="10" font-family="DM Sans, sans-serif">Sem. 1</text>
+          <text x="130" y="135" fill="rgba(242,234,216,0.35)" font-size="10" font-family="DM Sans, sans-serif">Sem. 2</text>
+          <text x="260" y="135" fill="rgba(242,234,216,0.35)" font-size="10" font-family="DM Sans, sans-serif">Sem. 3</text>
+          <text x="420" y="135" fill="rgba(242,234,216,0.35)" font-size="10" font-family="DM Sans, sans-serif">Sem. 4</text>
+          <text x="445" y="15" fill="#C4953A" font-size="11" font-family="DM Sans, sans-serif" font-weight="500">−4.2 kg</text>
+        </svg>
+
+        <div class="mock-orders">
+          <div class="mock-order">
+            <div class="mock-order-icon">🥗</div>
+            <div class="mock-order-info">
+              <div class="mock-order-name">Bowl saumon · brocolis</div>
+              <div class="mock-order-time">Aujourd'hui — Déjeuner</div>
+            </div>
+            <div class="mock-order-badge badge-delivered">Livré ✓</div>
+          </div>
+          <div class="mock-order">
+            <div class="mock-order-icon">🍗</div>
+            <div class="mock-order-info">
+              <div class="mock-order-name">Poulet rôti · patate douce</div>
+              <div class="mock-order-time">Demain — Dîner</div>
+            </div>
+            <div class="mock-order-badge badge-transit">En préparation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIEN-ÊTRE ── -->
+<section id="bienetre">
+  <div class="container">
+    <div class="section-label reveal">Bien-être & longévité</div>
+    <h2 class="reveal">Au-delà de l'assiette,<br><em class="serif-italic gold">un lifestyle premium.</em></h2>
+    <div class="wellness-grid reveal">
+      <div class="wellness-featured">
+        <span class="wellness-emoji">🌿</span>
+        <h3>Nutrition anti-inflammatoire</h3>
+        <p>Chaque repas Chef Privé est conçu pour réduire l'inflammation systémique, optimiser votre énergie et soutenir votre longévité. Nos nutritionnistes sélectionnent des ingrédients à haute densité nutritionnelle.</p>
+        <a href="#configurateur" class="btn btn-ghost">Découvrir mon programme →</a>
+      </div>
+      <div class="wellness-tips">
+        <div class="wellness-tip glass-card">
+          <div class="tip-icon">💧</div>
+          <div class="tip-text">
+            <h4>Hydratation optimale</h4>
+            <p>Nos repas contiennent des aliments à haute teneur en eau. Nous vous rappelons vos objectifs d'hydratation au quotidien.</p>
+          </div>
+        </div>
+        <div class="wellness-tip glass-card">
+          <div class="tip-icon">😴</div>
+          <div class="tip-text">
+            <h4>Sommeil & récupération</h4>
+            <p>Des dîners spécialement formulés pour favoriser le sommeil réparateur, riches en tryptophane et magnésium.</p>
+          </div>
+        </div>
+        <div class="wellness-tip glass-card">
+          <div class="tip-icon">🧠</div>
+          <div class="tip-text">
+            <h4>Clarté mentale</h4>
+            <p>Oméga-3, antioxydants et vitamines du groupe B pour des fonctions cognitives optimales tout au long de la journée.</p>
+          </div>
+        </div>
+        <div class="wellness-tip glass-card">
+          <div class="tip-icon">⏳</div>
+          <div class="tip-text">
+            <h4>Longévité</h4>
+            <p>Protocoles inspirés des zones bleues : alimentation variée, colorée, riche en polyphénols et en fibres prébiotiques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABONNEMENTS ── -->
+<section id="abonnements">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-label" style="justify-content:center;">Abonnements</div>
+      <h2>Choisissez votre <em class="serif-italic gold">formule</em></h2>
+      <p class="muted">Sans engagement. Modifiez, pausez ou annulez à tout moment.</p>
+      <div class="pricing-toggle">
+        <button class="toggle-btn active" id="weeklyToggle" onclick="setPricing('weekly')">Hebdomadaire</button>
+        <button class="toggle-btn" id="monthlyToggle" onclick="setPricing('monthly')">Mensuel <span class="toggle-badge">−20%</span></button>
+      </div>
+    </div>
+
+    <div class="pricing-grid reveal">
+      <!-- Essentiel -->
+      <div class="pricing-card glass-card">
+        <div class="pricing-tier">Essentiel</div>
+        <div class="pricing-name">Le Quotidien</div>
+        <div class="pricing-price">
+          <span class="price-amount" id="price1">89</span>
+          <span class="price-suffix">€ / semaine</span>
+        </div>
+        <div class="price-original" id="orig1"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><div class="check-icon">✓</div> 10 repas / semaine</li>
+          <li class="pricing-feature"><div class="check-icon">✓</div> 2 repas / jour (déj. + dîner)</li>
+          <li class="pricing-feature"><div class="check-icon">✓</div> Personnalisation macros</li>
+          <li class="pricing-feature"><div class="check-icon">✓</div> Livraison 2× / semaine</li>
+          <li class="pricing-feature"><div class="check-icon">✓</div> Application mobile</li>
+          <li class="pricing-feature"><div class="check-icon" style="background:rgba(255,255,255,0.05); color:var(--pierre);">—</div> <span style="color:var(--pierre);">Coaching nutritionnel</span></li>
+        </ul>
+        <a href="#" class="btn btn-secondary" style="width:100%; justify-content:center;">Commencer →</a>
+      </div>
+
+      <!-- Prestige (featured) -->
+      <div class="pricing-card glass-card featured">
+        <div class="pricing-badge">⭐ Le plus populaire</div>
+        <div class="pricing-tier">Prestige</div>
+        <div class="pricing-name">Le Premium</div>
+        <div class="pricing-price">
+          <span class="price-amount" id="price2">149</span>
+          <span class="price-suffix">€ / semaine</span>
+        </div>
+        <div class="price-original" id="orig2"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> 21 repas / semaine</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> 3 repas + 2 snacks / jour</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Personnalisation avancée</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Livraison quotidienne</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Application + dashboard</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Suivi nutritionnel mensuel</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%; justify-content:center;">Commencer →</a>
+      </div>
+
+      <!-- Elite -->
+      <div class="pricing-card glass-card">
+        <div class="pricing-tier">Elite</div>
+        <div class="pricing-name">L'Expérience</div>
+        <div class="pricing-price">
+          <span class="price-amount" id="price3">239</span>
+          <span class="price-suffix">€ / semaine</span>
+        </div>
+        <div class="price-original" id="orig3"></div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Tout inclus, illimité</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Chef attitré dédié</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Coaching nutritionnel hebdo</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Livraison prioritaire</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Bilan sanguin trimestriel</li>
+          <li class="pricing-feature"><div class="check-icon gold-check">✓</div> Accès partenaires wellness</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center;">Contacter l'équipe →</a>
+      </div>
+    </div>
+
+    <!-- Special packs -->
+    <div style="margin-top:2.5rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem;" class="reveal">
+      <div class="glass-card" style="padding:1.5rem; display:flex; align-items:center; gap:12px;">
+        <span style="font-size:1.8rem;">👫</span>
+        <div>
+          <div style="font-size:14px; font-weight:500;">Pack Couple</div>
+          <div style="font-size:12px; color:var(--pierre-light);">−15% sur 2 abonnements</div>
+        </div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem; display:flex; align-items:center; gap:12px;">
+        <span style="font-size:1.8rem;">🏢</span>
+        <div>
+          <div style="font-size:14px; font-weight:500;">Pack Bureau</div>
+          <div style="font-size:12px; color:var(--pierre-light);">Livraison entreprise dès 5 pers.</div>
+        </div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem; display:flex; align-items:center; gap:12px;">
+        <span style="font-size:1.8rem;">🧓</span>
+        <div>
+          <div style="font-size:14px; font-weight:500;">Pack Seniors</div>
+          <div style="font-size:12px; color:var(--pierre-light);">Textures adaptées, suivi diét.</div>
+        </div>
+      </div>
+      <div class="glass-card" style="padding:1.5rem; display:flex; align-items:center; gap:12px;">
+        <span style="font-size:1.8rem;">🏆</span>
+        <div>
+          <div style="font-size:14px; font-weight:500;">Pack Sportif</div>
+          <div style="font-size:12px; color:var(--pierre-light);">Planification selon votre cycle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TÉMOIGNAGES ── -->
+<section id="temoignages">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-label" style="justify-content:center;">Témoignages</div>
+      <h2>Ils ont <em class="serif-italic gold">transformé</em> leur quotidien</h2>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Je pensais que bien manger demanderait des heures. Avec Chef Privé, je reçois des repas gastronomiques qui respectent mes macros au gramme près. J'ai perdu 9 kg en 3 mois sans jamais cuisiner.</p>
+        <div class="testimonial-transform">🔥 −9 kg en 12 semaines</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div>
+            <div class="author-name">Thomas D.</div>
+            <div class="author-title">Entrepreneur, Lyon</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">En tant que sportive de haut niveau, je cherchais une solution pour optimiser ma nutrition sans y passer mes soirées. Chef Privé a révolutionné ma récupération et mes performances. Indispensable.</p>
+        <div class="testimonial-transform">💪 +4 kg de muscle en 8 sem.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Camille R.</div>
+            <div class="author-title">Triathète, Grenoble</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Mon médecin m'avait conseillé de revoir mon alimentation. Chef Privé a rendu ça accessible et agréable. Des repas savoureux, des résultats concrets sur mon taux de cholestérol. Je recommande vivement.</p>
+        <div class="testimonial-transform">❤️ Bilan sanguin amélioré</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧓</div>
+          <div>
+            <div class="author-name">Jacques M.</div>
+            <div class="author-title">Retraité, 67 ans, Paris</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTENAIRES ── -->
+<section id="partenaires">
+  <div class="container">
+    <div class="partners-layout">
+      <div class="partners-text reveal">
+        <div class="section-label">Espace partenaires</div>
+        <h2>Rejoignez notre <em class="serif-italic gold">réseau</em> d'experts</h2>
+        <p>Coachs, nutritionnistes, kinés, salles de sport : recommandez Chef Privé à vos clients et bénéficiez d'un programme d'affiliation premium avec commissions et outils de suivi.</p>
+        <div class="partner-benefits">
+          <div class="partner-benefit">
+            <div class="partner-icon">💰</div>
+            <div class="partner-benefit-text">
+              <h4>Commissions attractives</h4>
+              <p>Jusqu'à 15% de commission récurrente sur chaque client référé</p>
+            </div>
+          </div>
+          <div class="partner-benefit">
+            <div class="partner-icon">📊</div>
+            <div class="partner-benefit-text">
+              <h4>Dashboard partenaire</h4>
+              <p>Suivi en temps réel de vos clients référés et de vos revenus</p>
+            </div>
+          </div>
+          <div class="partner-benefit">
+            <div class="partner-icon">🤝</div>
+            <div class="partner-benefit-text">
+              <h4>Co-marketing</h4>
+              <p>Visibilité sur nos supports et recommandation à nos clients</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="#" class="btn btn-primary">Devenir partenaire →</a>
+        </div>
+      </div>
+      <div class="partner-card-grid reveal reveal-delay-2">
+        <div class="partner-type-card glass-card">
+          <span class="partner-type-icon">🏋️</span>
+          <h4>Coachs sportifs</h4>
+          <p>Complétez votre offre avec la nutrition</p>
+        </div>
+        <div class="partner-type-card glass-card">
+          <span class="partner-type-icon">🥦</span>
+          <h4>Nutritionnistes</h4>
+          <p>Mettez en œuvre vos protocoles</p>
+        </div>
+        <div class="partner-type-card glass-card">
+          <span class="partner-type-icon">🏥</span>
+          <h4>Professionnels santé</h4>
+          <p>Accompagnement patient optimal</p>
+        </div>
+        <div class="partner-type-card glass-card">
+          <span class="partner-type-icon">🏢</span>
+          <h4>Salles de sport</h4>
+          <p>Service additionnel premium</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="section-label" style="justify-content:center;">Commencez dès aujourd'hui</div>
+      <h2>Votre meilleure version<br><em class="serif-italic gold">commence à table.</em></h2>
+      <p>Rejoignez 4 800 personnes qui ont repris le contrôle de leur alimentation sans contrainte. Premier repas offert.</p>
+      <div class="cta-actions">
+        <a href="#configurateur" class="btn btn-primary" style="font-size:15px; padding:1.1rem 2.5rem;">Créer mon plan gratuit →</a>
+        <a href="#abonnements" class="btn btn-secondary" style="font-size:15px; padding:1.1rem 2.5rem;">Voir les abonnements</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="font-size:1.8rem;">Chef <span>Privé</span></a>
+        <p>Nutrition premium sur mesure, livrée à votre porte. Votre chef privé, votre nutritionniste, votre bien-être.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="TikTok">🎵</a>
+          <a href="#" class="social-link" title="LinkedIn">💼</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul class="footer-links">
+          <li><a href="#repas">Nos repas</a></li>
+          <li><a href="#configurateur">Créer mon plan</a></li>
+          <li><a href="#abonnements">Abonnements</a></li>
+          <li><a href="#bienetre">Bien-être</a></li>
+          <li><a href="#partenaires">Partenaires</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Aide</h5>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Livraisons</a></li>
+          <li><a href="#">Mon compte</a></li>
+          <li><a href="#">Allergènes</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <ul class="footer-links">
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Confidentialité</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Chef Privé — Tous droits réservés</span>
+      <span>Conçu avec soin 🌿 Fabriqué en France</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAVIGATION SCROLL ── */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navEl.classList.add('scrolled');
+  else navEl.classList.remove('scrolled');
+}, { passive: true });
+
+/* ── REVEAL ON SCROLL ── */
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+/* ── CONFIGURATEUR STATE ── */
+const state = {
+  step: 1,
+  activite: null,
+  objectif: null,
+  allergies: [],
+  prefs: []
+};
+
+function goToStep(n) {
+  document.getElementById('step' + state.step).style.display = 'none';
+  document.getElementById('step' + n).style.display = 'block';
+
+  // Update sidebar
+  document.querySelectorAll('.config-step-item').forEach(item => {
+    const s = parseInt(item.dataset.step);
+    item.classList.remove('active','completed');
+    if (s === n) item.classList.add('active');
+    else if (s < n) item.classList.add('completed');
+  });
+
+  state.step = n;
+  document.getElementById('progressFill').style.width = (n / 5 * 100) + '%';
+}
+
+function selectChoice(btn, type) {
+  const grid = btn.closest('.choice-grid');
+  grid.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state[type] = btn.dataset.val;
+}
+
+function toggleTag(btn, type) {
+  btn.classList.toggle('selected');
+  const val = btn.dataset.val;
+  const arr = state[type];
+  const idx = arr.indexOf(val);
+  if (idx > -1) arr.splice(idx, 1);
+  else arr.push(val);
+}
+
+function calculateBMR() {
+  const age = parseFloat(document.getElementById('inputAge').value) || 30;
+  const sexe = document.getElementById('inputSexe').value || 'femme';
+  const taille = parseFloat(document.getElementById('inputTaille').value) || 165;
+  const poids = parseFloat(document.getElementById('inputPoids').value) || 65;
+
+  if (sexe === 'homme') return 88.36 + (13.4 * poids) + (4.8 * taille) - (5.7 * age);
+  return 447.6 + (9.2 * poids) + (3.1 * taille) - (4.3 * age);
+}
+
+function getActivityMultiplier() {
+  const map = { sedentaire: 1.2, leger: 1.375, modere: 1.55, actif: 1.725 };
+  return map[state.activite] || 1.375;
+}
+
+function getObjectifAdjustment() {
+  const map = { perte_poids: -450, prise_muscle: 300, maintien: 0, performance: 200, equilibre: -100, longevite: -150 };
+  return map[state.objectif] || 0;
+}
+
+const objectifLabels = {
+  perte_poids: { label: 'Perte de poids', subtitle: 'Déficit calorique contrôlé, forte saturation protéique.' },
+  prise_muscle: { label: 'Prise de muscle', subtitle: 'Surplus modéré, protéines élevées, timing nutriments.' },
+  maintien: { label: 'Maintien', subtitle: 'Équilibre parfait pour stabiliser votre poids actuel.' },
+  performance: { label: 'Performance sportive', subtitle: 'Glucides ciblés, récupération musculaire optimisée.' },
+  equilibre: { label: 'Alimentation équilibrée', subtitle: 'Légère restriction, diversité nutritionnelle maximale.' },
+  longevite: { label: 'Longévité & santé', subtitle: 'Anti-inflammatoire, polyphénols, densité micronutritionnelle.' }
+};
+
+const mealsDB = {
+  perte_poids: [
+    { emoji: '🥗', name: 'Bowl saumon & quinoa', macros: '450 kcal · 38g prot · 42g gluc · 12g lip', tag: 'Perte de poids' },
+    { emoji: '🍗', name: 'Poulet tandoori & légumes rôtis', macros: '420 kcal · 42g prot · 28g gluc · 10g lip', tag: 'Perte de poids' },
+    { emoji: '🥦', name: 'Velouté brocoli & feta', macros: '280 kcal · 18g prot · 22g gluc · 9g lip', tag: 'Perte de poids' },
+  ],
+  prise_muscle: [
+    { emoji: '🥩', name: 'Bœuf grillé & patate douce', macros: '620 kcal · 52g prot · 58g gluc · 14g lip', tag: 'Gain musculaire' },
+    { emoji: '🐟', name: 'Saumon teriyaki & riz complet', macros: '580 kcal · 46g prot · 62g gluc · 16g lip', tag: 'Gain musculaire' },
+    { emoji: '🍳', name: 'Omelette blanche & avocado toast', macros: '540 kcal · 44g prot · 40g gluc · 18g lip', tag: 'Gain musculaire' },
+  ],
+  performance: [
+    { emoji: '⚡', name: 'Pâtes sarrasin & poulet', macros: '680 kcal · 48g prot · 82g gluc · 12g lip', tag: 'Performance' },
+    { emoji: '🍇', name: 'Bowl açaï & fruits rouges', macros: '420 kcal · 18g prot · 68g gluc · 10g lip', tag: 'Performance' },
+    { emoji: '🥕', name: 'Curry de pois chiches', macros: '480 kcal · 22g prot · 62g gluc · 14g lip', tag: 'Performance' },
+  ],
+  default: [
+    { emoji: '🫐', name: 'Bol anti-oxydant & graines', macros: '380 kcal · 16g prot · 52g gluc · 12g lip', tag: 'Équilibre' },
+    { emoji: '🍝', name: 'Pasta complète & légumineuses', macros: '520 kcal · 24g prot · 72g gluc · 12g lip', tag: 'Équilibre' },
+    { emoji: '🧆', name: 'Falafel & taboulé de quinoa', macros: '460 kcal · 20g prot · 58g gluc · 14g lip', tag: 'Équilibre' },
+  ]
+};
+
+function calculateAndShow() {
+  const poids = parseFloat(document.getElementById('inputPoids').value) || 65;
+  const bmr = calculateBMR();
+  const tdee = bmr * getActivityMultiplier();
+  const targetCal = Math.round(tdee + getObjectifAdjustment());
+
+  let proteinG, fatG, carbG;
+  if (state.objectif === 'prise_muscle' || state.objectif === 'performance') {
+    proteinG = Math.round(poids * 2.0);
+    fatG = Math.round((targetCal * 0.25) / 9);
+  } else if (state.objectif === 'perte_poids') {
+    proteinG = Math.round(poids * 1.8);
+    fatG = Math.round((targetCal * 0.28) / 9);
+  } else {
+    proteinG = Math.round(poids * 1.6);
+    fatG = Math.round((targetCal * 0.30) / 9);
+  }
+  carbG = Math.round((targetCal - (proteinG * 4) - (fatG * 9)) / 4);
+  if (carbG < 0) carbG = 40;
+
+  document.getElementById('macroCalories').textContent = targetCal;
+  document.getElementById('macroProtein').textContent = proteinG;
+  document.getElementById('macroCarbs').textContent = carbG;
+  document.getElementById('macroFat').textContent = fatG;
+
+  const objInfo = objectifLabels[state.objectif] || { label: 'Plan personnalisé', subtitle: 'Programme adapté à votre profil unique.' };
+  document.getElementById('resultsTitle').textContent = objInfo.label;
+  document.getElementById('resultsSubtitle').textContent = objInfo.subtitle;
+
+  // Populate meal recommendations
+  const meals = mealsDB[state.objectif] || mealsDB.default;
+  const grid = document.getElementById('recoMealsGrid');
+  grid.innerHTML = meals.map(m => `
+    <div class="meal-reco-card glass-card">
+      <span class="meal-emoji">${m.emoji}</span>
+      <div class="meal-name">${m.name}</div>
+      <div class="meal-macros">${m.macros}</div>
+      <div class="meal-tag">${m.tag}</div>
+    </div>
+  `).join('');
+
+  goToStep(5);
+}
+
+/* ── MEALS SHOWCASE ── */
+const allMeals = [
+  { emoji:'🥗', name:'Bowl saumon · quinoa · avocat', desc:'Saumon sauvage, quinoa cuit à la perfection, crème d\'avocat citronnée.', cal:450, prot:38, cat:['all','perte','perf'], badge:'Coup de cœur', badgeClass:'badge-or' },
+  { emoji:'🍗', name:'Poulet rôti · patate douce · romarin', desc:'Poulet fermier élevé en plein air, rôti lentement avec herbes fraîches.', cal:520, prot:44, cat:['all','muscle','perf'], badge:'High Protein', badgeClass:'badge-sauge' },
+  { emoji:'🌱', name:'Buddha bowl vegan · tahini doré', desc:'Légumes grillés de saison, pois chiches croustillants, tahini maison.', cal:420, prot:18, cat:['all','vegan','perte'], badge:'Vegan 🌿', badgeClass:'badge-sauge' },
+  { emoji:'🐟', name:'Saumon mi-cuit · purée céleri', desc:'Saumon Atlantique Label Rouge, purée de céleri-rave légère et crémeuse.', cal:480, prot:42, cat:['all','perte','perf'], badge:'Oméga-3', badgeClass:'badge-or' },
+  { emoji:'🥩', name:'Filet de bœuf · légumes glacés', desc:'Bœuf d\'exception, cuisson basse température, jus corsé réduit.', cal:580, prot:52, cat:['all','muscle'], badge:'Elite', badgeClass:'badge-rouge' },
+  { emoji:'🧆', name:'Falafel · taboulé de quinoa', desc:'Falafels maison aux herbes fraîches, taboulé de quinoa croquant.', cal:440, prot:20, cat:['all','vegan','perte'], badge:'Vegan 🌿', badgeClass:'badge-sauge' },
+];
+
+function renderMeals(filter) {
+  const grid = document.getElementById('mealsGrid');
+  const filtered = allMeals.filter(m => m.cat.includes(filter));
+  grid.innerHTML = filtered.map(m => `
+    <div class="meal-card glass-card">
+      <div class="meal-card-img-wrapper">
+        <div class="meal-card-img">${m.emoji}</div>
+        <span class="meal-card-badge ${m.badgeClass}">${m.badge}</span>
+      </div>
+      <div class="meal-card-body">
+        <div class="meal-card-title">${m.name}</div>
+        <div class="meal-card-desc">${m.desc}</div>
+        <div class="meal-card-stats">
+          <span><strong>${m.cal}</strong> kcal</span>
+          <span><strong>${m.prot}g</strong> prot.</span>
+          <span><strong>Prêt en 2 min</strong></span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMeals(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMeals(filter);
+}
+
+renderMeals('all');
+
+/* ── PRICING TOGGLE ── */
+const weeklyPrices = [89, 149, 239];
+const monthlyPrices = [285, 476, 764];
+const weeklyOriginals = ['', '', ''];
+const monthlyOriginals = ['356 €', '596 €', '956 €'];
+
+function setPricing(mode) {
+  const isMonthly = mode === 'monthly';
+  document.getElementById('weeklyToggle').classList.toggle('active', !isMonthly);
+  document.getElementById('monthlyToggle').classList.toggle('active', isMonthly);
+
+  const prices = isMonthly ? monthlyPrices : weeklyPrices;
+  const originals = isMonthly ? monthlyOriginals : weeklyOriginals;
+  const suffix = isMonthly ? '€ / mois' : '€ / semaine';
+
+  [1,2,3].forEach(i => {
+    document.getElementById('price'+i).textContent = prices[i-1];
+    document.getElementById('orig'+i).textContent = originals[i-1] ? originals[i-1] + ' au lieu de' : '';
+    document.querySelector('#price'+i).nextElementSibling.textContent = suffix;
+  });
+}
+</script>
+</body>
+</html>
